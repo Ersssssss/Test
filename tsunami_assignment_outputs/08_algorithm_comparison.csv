@@ -1,0 +1,4 @@
+algorithm,n_clusters_found,silhouette,noise_points
+KMeans,7,0.11010397294924841,0
+Agglomerative,7,0.10337478440406747,0
+DBSCAN,2,0.4927942733909183,1443

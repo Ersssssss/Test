@@ -1,0 +1,12 @@
+﻿column,mean_after_scaling,std_after_scaling
+ID,-0.0,1.0
+YEAR,0.0,1.0
+MONTH,-0.0,1.0
+DAY,-0.0,1.0
+HOUR,-0.0,1.0
+MINUTE,0.0,1.0
+LATITUDE,0.0,1.0
+LONGITUDE,-0.0,1.0
+EQ_MAGNITUDE,0.0,1.0
+EQ_DEPTH,0.0,1.0
+TS_INTENSITY,-0.0,1.0

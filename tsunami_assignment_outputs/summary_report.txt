@@ -1,0 +1,78 @@
+Tsunami dataset clustering assignment
+
+1. Custom KMeans
+{'clusters': 4, 'iterations': 39, 'inertia': 18146.000430533506, 'silhouette': 0.10701708408859631}
+
+2. Distance comparison
+ distance  silhouette_seed_0  mean_ari_vs_seed_0  std_ari_vs_seed_0
+euclidean           0.117769            0.557090           0.277919
+manhattan           0.085610            0.474791           0.051161
+
+3. Best k
+ k      inertia  silhouette
+ 2 20521.111219    0.100309
+ 3 18907.334443    0.116174
+ 4 18146.000431    0.107017
+ 5 16724.391213    0.113938
+ 6 15941.309100    0.110421
+ 7 14930.546551    0.117144
+ 8 14925.513118    0.108729
+Best k by silhouette: 7
+Silhouette is usually more informative here than elbow because the elbow curve on sparse real-world data is often ambiguous.
+
+4. Scaling sensitivity
+version  silhouette        cluster_sizes      inertia
+    raw    0.446108  [226, 70, 972, 991] 5.400363e+07
+ scaled    0.107017 [798, 607, 354, 500] 1.814600e+04
+Scaling changes the cluster geometry because latitude/longitude and time fields are measured on different numeric scales.
+
+5. Outliers
+ cluster  centroid_shift_l2
+       0           2.316329
+       1           2.477111
+       2           1.877493
+       3           2.407928
+Outliers pull centroids toward extreme values. Common mitigations: robust scaling, clipping, anomaly filtering, or DBSCAN.
+
+6. Time-series clustering
+ cluster     mean      std     trend
+       0 0.166470 0.376993 -0.058383
+       1 0.163665 0.374401  0.075311
+       2 0.000000 0.000000  0.000000
+Window clusters separate quiet weeks, volatile weeks, and weeks with upward trend in event counts.
+
+7. Dynamic monthly clustering
+See 07_dynamic_monthly_clusters.png and 07_dynamic_monthly_clusters.csv.
+The timeline shows how monthly event profiles move between cluster states over time.
+
+8. Algorithm comparison
+    algorithm  n_clusters_found  silhouette  noise_points
+       KMeans                 7    0.110104             0
+Agglomerative                 7    0.103375             0
+       DBSCAN                 2    0.492794          1443
+KMeans is usually easiest to interpret. DBSCAN is useful when outliers/noise dominate.
+
+9. PCA comparison
+        space  silhouette  explained_variance_ratio_2d
+full_features    0.110104                     0.266228
+       pca_2d    0.332430                     0.266228
+PCA is useful for visualization. If silhouette drops after PCA, some structure was lost during compression.
+
+10. Mini-project
+ cluster  EQ_MAGNITUDE  TS_INTENSITY  EQ_DEPTH      CAUSE                                            REGION  events
+       0         7.505         1.084    43.005 Earthquake                       West Coast of South America     368
+       1         7.001         0.073    37.827 Earthquake                                             Japan     441
+       2         6.763         2.428    22.948 Earthquake                                 Mediterranean Sea     406
+       3         8.000         2.000   554.333 Earthquake E Coast Australia, New Zealand, South Pacific Is.       3
+       4         6.974         3.373    70.000 Earthquake                                 Mediterranean Sea      89
+       5         7.245         0.699    34.727 Earthquake   New Caledonia, New Guinea, Solomon Is., Vanuatu     506
+       6         6.625         2.640    23.398 Earthquake                                 Mediterranean Sea     446
+ cluster                                                                                                                   business_interpretation                                                                                           action
+       0                       Priority tier for monitoring where dominant cause is Earthquake and dominant region is West Coast of South America. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       1                                             Priority tier for monitoring where dominant cause is Earthquake and dominant region is Japan. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       2                                 Priority tier for monitoring where dominant cause is Earthquake and dominant region is Mediterranean Sea. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       3 Priority tier for monitoring where dominant cause is Earthquake and dominant region is E Coast Australia, New Zealand, South Pacific Is.. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       4                                 Priority tier for monitoring where dominant cause is Earthquake and dominant region is Mediterranean Sea. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       5   Priority tier for monitoring where dominant cause is Earthquake and dominant region is New Caledonia, New Guinea, Solomon Is., Vanuatu. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+       6                                 Priority tier for monitoring where dominant cause is Earthquake and dominant region is Mediterranean Sea. Use as a segment for early-warning routing, scenario planning, and regional resource allocation.
+Business conclusion: the clusters can be used as risk tiers for warning-system prioritization and region-specific response planning.

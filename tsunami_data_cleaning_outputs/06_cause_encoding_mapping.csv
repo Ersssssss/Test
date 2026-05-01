@@ -1,0 +1,11 @@
+﻿CAUSE,CAUSE_ENCODED
+Earthquake,0
+Earthquake and Landslide,1
+Explosion,2
+Landslide,3
+Meteorological,4
+Questionable Earthquake,5
+Unknown,6
+Volcano,7
+Volcano and Earthquake,8
+Volcano and Landslide,9

@@ -1,0 +1,15 @@
+Tsunami dataset: data cleaning assignment
+
+Dataset shape: (2259, 22)
+Duplicate rows found: 0
+Outliers in EQ_MAGNITUDE: 453
+Missing values were filled, duplicates removed, outliers capped, types corrected, CAUSE encoded, numeric columns scaled.
+EVENT_DATE remains NaT for ancient or incomplete historical records.
+
+Before/after comparison:
+                     metric  before  after
+                       rows    2259   2259
+                    columns      22     34
+       total_missing_values   11194   1026
+                 duplicates       0      0
+EQ_MAGNITUDE_outliers_found     453      0

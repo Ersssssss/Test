@@ -1,0 +1,6 @@
+﻿metric,before,after
+rows,2259,2259
+columns,22,34
+total_missing_values,11194,1026
+duplicates,0,0
+EQ_MAGNITUDE_outliers_found,453,0

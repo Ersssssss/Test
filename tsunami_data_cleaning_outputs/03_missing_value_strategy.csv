@@ -1,0 +1,22 @@
+﻿column,strategy,reason
+ID,median,Median is robust to skewness and extreme tsunami values.
+YEAR,median,Median is robust to skewness and extreme tsunami values.
+MONTH,median,Median is robust to skewness and extreme tsunami values.
+DAY,median,Median is robust to skewness and extreme tsunami values.
+HOUR,median,Median is robust to skewness and extreme tsunami values.
+MINUTE,median,Median is robust to skewness and extreme tsunami values.
+LATITUDE,median,Median is robust to skewness and extreme tsunami values.
+LONGITUDE,median,Median is robust to skewness and extreme tsunami values.
+EQ_MAGNITUDE,median,Median is robust to skewness and extreme tsunami values.
+EQ_DEPTH,median,Median is robust to skewness and extreme tsunami values.
+TS_INTENSITY,median,Median is robust to skewness and extreme tsunami values.
+LOCATION_NAME,mode/NORTHERN CHILE,Mode preserves the dominant category without dropping rows.
+COUNTRY,mode/JAPAN,Mode preserves the dominant category without dropping rows.
+REGION,mode/Mediterranean Sea,Mode preserves the dominant category without dropping rows.
+CAUSE,mode/Earthquake,Mode preserves the dominant category without dropping rows.
+EVENT_VALIDITY,mode/Definite Tsunami,Mode preserves the dominant category without dropping rows.
+DAMAGE_TOTAL_DESCRIPTION,mode/Limited (<$1 million),Mode preserves the dominant category without dropping rows.
+HOUSES_TOTAL_DESCRIPTION,mode/Many (~101 to 1000 houses),Mode preserves the dominant category without dropping rows.
+DEATHS_TOTAL_DESCRIPTION,mode/Few (~1 to 50 people),Mode preserves the dominant category without dropping rows.
+URL,mode/https://www.ngdc.noaa.gov/hazel/view/hazards/tsunami/event-more-info/1,Mode preserves the dominant category without dropping rows.
+COMMENTS,mode/1905-1911. The Matavanu volcano eruption first began on August 4 of 1905. The...,Mode preserves the dominant category without dropping rows.

@@ -1,0 +1,8 @@
+cluster,EQ_MAGNITUDE,TS_INTENSITY,EQ_DEPTH,CAUSE,REGION,events
+0,7.505,1.084,43.005,Earthquake,West Coast of South America,368
+1,7.001,0.073,37.827,Earthquake,Japan,441
+2,6.763,2.428,22.948,Earthquake,Mediterranean Sea,406
+3,8.0,2.0,554.333,Earthquake,"E Coast Australia, New Zealand, South Pacific Is.",3
+4,6.974,3.373,70.0,Earthquake,Mediterranean Sea,89
+5,7.245,0.699,34.727,Earthquake,"New Caledonia, New Guinea, Solomon Is., Vanuatu",506
+6,6.625,2.64,23.398,Earthquake,Mediterranean Sea,446
